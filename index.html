@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
   
-  <!-- FontAwesome for Icons -->
+  <!-- FontAwesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <style>
@@ -39,13 +39,13 @@
 
     body {
       font-family: var(--font-body);
-      background-color: var(--bg-color);
+      background-color: #EAEAEA;
       color: var(--text-dark);
       line-height: 1.6;
       overflow-x: hidden;
     }
 
-    /* --- COVER SPLASH SCREEN --- */
+    /* --- COVER / SPLASH SCREEN --- */
     #cover {
       position: fixed;
       top: 0;
@@ -86,7 +86,7 @@
       border-radius: 30px;
       font-size: 1rem;
       cursor: pointer;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
       transition: 0.3s;
     }
 
@@ -95,18 +95,18 @@
       transform: scale(1.05);
     }
 
-    /* --- LAYOUT CONTAINER --- */
+    /* --- LAYOUT CONTAINER (PC & MOBILE RESPONSIVE) --- */
     .wrapper {
-      max-width: 600px;
+      max-width: 500px;
       margin: 0 auto;
       background-color: var(--card-bg);
-      box-shadow: 0 0 25px rgba(0,0,0,0.05);
+      box-shadow: 0 0 25px rgba(0,0,0,0.1);
       min-height: 100vh;
       position: relative;
     }
 
     section {
-      padding: 60px 25px;
+      padding: 50px 25px;
       text-align: center;
     }
 
@@ -128,18 +128,18 @@
     /* --- HERO SECTION --- */
     .hero {
       background: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80') center/cover;
-      padding: 80px 20px;
+      padding: 70px 20px;
     }
 
     .hero-names {
       font-family: var(--font-title);
-      font-size: 4rem;
+      font-size: 3.5rem;
       color: var(--primary-color);
       margin: 15px 0;
     }
 
     .hero-date {
-      font-size: 1rem;
+      font-size: 0.9rem;
       letter-spacing: 2px;
       text-transform: uppercase;
       color: var(--text-muted);
@@ -147,12 +147,12 @@
 
     /* --- COUPLE SECTION --- */
     .couple-profile {
-      margin: 30px 0;
+      margin: 20px 0;
     }
 
     .profile-img {
-      width: 150px;
-      height: 150px;
+      width: 140px;
+      height: 140px;
       border-radius: 50%;
       object-fit: cover;
       border: 4px solid var(--primary-color);
@@ -177,47 +177,15 @@
       font-family: var(--font-title);
       font-size: 3rem;
       color: var(--secondary-color);
-      margin: 20px 0;
-    }
-
-    /* --- COUNTDOWN TIMER --- */
-    .countdown-container {
-      display: flex;
-      justify-content: center;
-      gap: 15px;
-      margin-top: 25px;
-    }
-
-    .time-box {
-      background: var(--bg-color);
-      border: 1px solid rgba(138, 114, 77, 0.2);
-      padding: 12px;
-      border-radius: 10px;
-      min-width: 65px;
-    }
-
-    .time-box span {
-      display: block;
-    }
-
-    .time-number {
-      font-size: 1.5rem;
-      font-weight: 600;
-      color: var(--primary-color);
-    }
-
-    .time-label {
-      font-size: 0.7rem;
-      text-transform: uppercase;
-      color: var(--text-muted);
+      margin: 15px 0;
     }
 
     /* --- EVENT DETAILS --- */
     .event-card {
       background: var(--bg-color);
       border-radius: 15px;
-      padding: 30px 20px;
-      margin-bottom: 25px;
+      padding: 25px 20px;
+      margin-bottom: 20px;
       border: 1px solid #EAEAEA;
     }
 
@@ -227,7 +195,7 @@
       margin-bottom: 10px;
     }
 
-    .btn-maps {
+    .btn-action {
       display: inline-block;
       margin-top: 15px;
       padding: 10px 20px;
@@ -237,29 +205,12 @@
       border-radius: 20px;
       font-size: 0.85rem;
       transition: 0.3s;
+      border: none;
+      cursor: pointer;
     }
 
-    .btn-maps:hover {
+    .btn-action:hover {
       background: var(--secondary-color);
-    }
-
-    /* --- GALLERY SECTION --- */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .gallery-grid img {
-      width: 100%;
-      height: 180px;
-      object-fit: cover;
-      border-radius: 10px;
-      transition: transform 0.3s;
-    }
-
-    .gallery-grid img:hover {
-      transform: scale(1.03);
     }
 
     /* --- DIGITAL GIFT --- */
@@ -269,16 +220,6 @@
       border-radius: 10px;
       padding: 20px;
       margin-top: 15px;
-    }
-
-    .btn-copy {
-      margin-top: 10px;
-      padding: 6px 15px;
-      background: #EAEAEA;
-      border: none;
-      border-radius: 5px;
-      cursor: pointer;
-      font-size: 0.8rem;
     }
 
     /* --- RSVP FORM --- */
@@ -331,7 +272,7 @@
 </head>
 <body>
 
-  <!-- COVER POPUP -->
+  <!-- COVER / AMPLOP UNDANGAN -->
   <div id="cover">
     <p style="letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem;">Undangan Pernikahan</p>
     <h1 class="cover-title">Romeo & Juliet</h1>
@@ -342,19 +283,19 @@
     </button>
   </div>
 
-  <!-- MAIN CONTAINER -->
+  <!-- ISI UNDANGAN -->
   <div class="wrapper">
 
     <!-- HERO SECTION -->
     <section class="hero">
       <p class="hero-date">Sabtu, 12 Desember 2026</p>
       <h1 class="hero-names">Romeo & Juliet</h1>
-      <p style="font-style: italic; color: var(--text-muted); font-size: 0.9rem;">
-        "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari meksudmu sendiri..."
+      <p style="font-style: italic; color: var(--text-muted); font-size: 0.85rem; margin-top: 10px;">
+        "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri..."
       </p>
     </section>
 
-    <!-- COUPLE SECTION -->
+    <!-- MEMPELAI SECTION -->
     <section>
       <h2 class="section-title">Mempelai</h2>
       <div class="divider"></div>
@@ -374,32 +315,8 @@
       </div>
     </section>
 
-    <!-- COUNTDOWN -->
+    <!-- RANGKAIAN ACARA -->
     <section style="background-color: var(--bg-color);">
-      <h2 class="section-title">Menghitung Hari</h2>
-      <div class="divider"></div>
-      <div class="countdown-container">
-        <div class="time-box">
-          <span class="time-number" id="days">00</span>
-          <span class="time-label">Hari</span>
-        </div>
-        <div class="time-box">
-          <span class="time-number" id="hours">00</span>
-          <span class="time-label">Jam</span>
-        </div>
-        <div class="time-box">
-          <span class="time-number" id="minutes">00</span>
-          <span class="time-label">Menit</span>
-        </div>
-        <div class="time-box">
-          <span class="time-number" id="seconds">00</span>
-          <span class="time-label">Detik</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- EVENT DETAILS -->
-    <section>
       <h2 class="section-title">Rangkaian Acara</h2>
       <div class="divider"></div>
 
@@ -410,7 +327,7 @@
           Pukul: 08.00 WIB - Selesai<br>
           Lokasi: Hotel Grand Indonesia, Jakarta
         </p>
-        <a href="https://maps.google.com" target="_blank" class="btn-maps">
+        <a href="https://maps.google.com" target="_blank" class="btn-action">
           <i class="fa-solid fa-location-dot"></i> Lihat Peta
         </a>
       </div>
@@ -422,37 +339,27 @@
           Pukul: 11.00 WIB - 14.00 WIB<br>
           Lokasi: Ballroom Grand Indonesia, Jakarta
         </p>
-        <a href="https://maps.google.com" target="_blank" class="btn-maps">
+        <a href="https://maps.google.com" target="_blank" class="btn-action">
           <i class="fa-solid fa-location-dot"></i> Lihat Peta
         </a>
       </div>
     </section>
 
-    <!-- GALLERY -->
-    <section style="background-color: var(--bg-color);">
-      <h2 class="section-title">Galeri Bahagia</h2>
-      <div class="divider"></div>
-      <div class="gallery-grid">
-        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=500&q=80" alt="Galeri 1">
-        <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=500&q=80" alt="Galeri 2">
-        <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=500&q=80" alt="Galeri 3">
-        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?auto=format&fit=crop&w=500&q=80" alt="Galeri 4">
-      </div>
-    </section>
-
-    <!-- DIGITAL GIFT -->
+    <!-- HADIAH DIGITAL -->
     <section>
       <h2 class="section-title">Hadiah Digital</h2>
       <div class="divider"></div>
-      <p style="font-size: 0.9rem; color: var(--text-muted);">
-        Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Namun jika Anda ingin memberi hadiah, Anda dapat mengirimkannya melalui:
+      <p style="font-size: 0.85rem; color: var(--text-muted);">
+        Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Jika Anda ingin memberi hadiah, Anda dapat mengirimkannya melalui:
       </p>
       
       <div class="bank-card">
         <p style="font-weight: 600;">Bank BCA</p>
-        <p id="rek-bca" style="font-size: 1.2rem; margin: 5px 0; color: var(--primary-color);">1234 5678 90</p>
+        <p id="rek-bca" style="font-size: 1.2rem; margin: 5px 0; color: var(--primary-color); font-weight: bold;">1234 5678 90</p>
         <p style="font-size: 0.85rem;">a.n Romeo Montague</p>
-        <button class="btn-copy" onclick="copyText('rek-bca')"><i class="fa-regular fa-copy"></i> Salin Rekening</button>
+        <button class="btn-action" style="padding: 6px 15px; margin-top: 10px;" onclick="copyAccount()">
+          <i class="fa-regular fa-copy"></i> Salin Rekening
+        </button>
       </div>
     </section>
 
@@ -461,7 +368,7 @@
       <h2 class="section-title">Konfirmasi Kehadiran</h2>
       <div class="divider"></div>
       
-      <form class="rsvp-form" onsubmit="event.preventDefault(); alert('Terima kasih atas ucapan dan konfirmasinya!');">
+      <form class="rsvp-form" onsubmit="submitForm(event)">
         <input type="text" placeholder="Nama Anda" required>
         <select required>
           <option value="">Konfirmasi Kehadiran</option>
@@ -481,33 +388,34 @@
 
   </div>
 
-  <!-- MUSIC TOGGLE BUTTON -->
+  <!-- TOMBOL MUSIK -->
   <div class="music-btn" id="musicBtn" onclick="toggleAudio()">
     <i class="fa-solid fa-music" id="musicIcon"></i>
   </div>
 
-  <!-- AUDIO ELEMENT (Ganti URL dengan lagu pilihan Anda) -->
+  <!-- SUARA BACKGROUND MUSIK -->
   <audio id="bgAudio" loop>
     <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
   </audio>
 
-  <!-- JAVASCRIPT -->
+  <!-- JAVASCRIPT LENGKAP -->
   <script>
-    // 1. Cover Function
     const audio = document.getElementById('bgAudio');
     let isPlaying = false;
 
+    // Fungsi muka undangan (Sembunyikan cover & jalankan musik)
     function openInvitation() {
       document.getElementById('cover').classList.add('hide');
       playAudio();
     }
 
+    // Fungsi pemutar musik
     function playAudio() {
       audio.play().then(() => {
         isPlaying = true;
         document.getElementById('musicIcon').className = 'fa-solid fa-compact-disc fa-spin';
       }).catch(err => {
-        console.log("Autoplay blocked:", err);
+        console.log("Autoplay ditolak oleh browser:", err);
       });
     }
 
@@ -523,349 +431,20 @@
       }
     }
 
-    // 2. Countdown Timer
-    const weddingDate = new Date("Dec 12, 2026 08:00:00").getTime();
+    // Salin nomor rekening
+    function copyAccount() {
+      const rek = document.getElementById('rek-bca').innerText;
+      navigator.clipboard.writeText(rek).then(() => {
+        alert('Nomor rekening berhasil disalin!');
+      });
+    }
 
-    const timer = setInterval(function() {
-      const now = new Date().getTime();
-      const distance = weddingDate - now;
-
-      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
-      const seconds = MathTentu, saya bisa menyatukan kode **HTML, CSS, dan JavaScript** dalam satu berkas (`index.html`) yang responsif, elegan, serta siap dibuka baik di HP maupun PC/Laptop.
-
-Anda cukup menyimpan kode di bawah ini ke dalam sebuah berkas bernama **`index.html`** lalu membukanya langsung di peramban (browser) Anda.
-
----
-
-### Kode Web Undangan Pernikahan (`index.html`)
-
-```html
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Undangan Pernikahan - Romeo & Juliet</title>
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-    <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
-    <link href="[https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap](https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap)" rel="stylesheet">
-
-    <style>
-        :root {
-            --primary: #8a7356;
-            --primary-light: #d4c3b3;
-            --accent: #c5a059;
-            --bg-color: #faf8f5;
-            --card-bg: #ffffff;
-            --text-color: #4a4a4a;
-            --heading-color: #2b2b2b;
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Montserrat', sans-serif;
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Container Limit for PC View */
-        .main-wrapper {
-            max-width: 480px;
-            margin: 0 auto;
-            background-color: var(--card-bg);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
-            min-height: 100vh;
-            position: relative;
-        }
-
-        /* Header / Hero Section */
-        .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            padding: 20px;
-            background: linear-gradient(180deg, rgba(250,248,245,0.3) 0%, rgba(250,248,245,1) 100%), 
-                        url('[https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80](https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1000&q=80)') center/cover no-repeat;
-        }
-
-        .hero-subtitle {
-            font-size: 0.9rem;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: var(--primary);
-            margin-bottom: 15px;
-        }
-
-        .hero-title {
-            font-family: 'Alex Brush', cursive;
-            font-size: 3.8rem;
-            color: var(--heading-color);
-            line-height: 1.2;
-            margin-bottom: 10px;
-        }
-
-        .hero-date {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.1rem;
-            color: var(--accent);
-            letter-spacing: 1px;
-            margin-top: 10px;
-        }
-
-        /* Sections General */
-        section {
-            padding: 50px 25px;
-            text-align: center;
-        }
-
-        .section-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
-            color: var(--heading-color);
-            margin-bottom: 15px;
-        }
-
-        .divider {
-            width: 50px;
-            height: 2px;
-            background-color: var(--accent);
-            margin: 0 auto 30px auto;
-        }
-
-        /* Couple Section */
-        .couple-card {
-            margin-bottom: 30px;
-        }
-
-        .couple-img {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            object-fit: cover;
-            border: 3px solid var(--primary-light);
-            margin-bottom: 15px;
-        }
-
-        .couple-name {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
-            color: var(--heading-color);
-            font-weight: 600;
-        }
-
-        .couple-parents {
-            font-size: 0.85rem;
-            color: #777;
-            margin-top: 5px;
-        }
-
-        .and-symbol {
-            font-family: 'Alex Brush', cursive;
-            font-size: 3rem;
-            color: var(--accent);
-            margin: 10px 0;
-        }
-
-        /* Event Details */
-        .event-card {
-            background-color: var(--bg-color);
-            border: 1px solid var(--primary-light);
-            border-radius: 12px;
-            padding: 25px 20px;
-            margin-bottom: 20px;
-        }
-
-        .event-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.3rem;
-            color: var(--primary);
-            margin-bottom: 10px;
-        }
-
-        .event-info {
-            font-size: 0.9rem;
-            margin-bottom: 8px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 10px 24px;
-            background-color: var(--primary);
-            color: #fff;
-            text-decoration: none;
-            border-radius: 25px;
-            font-size: 0.85rem;
-            letter-spacing: 1px;
-            transition: all 0.3s ease;
-            margin-top: 12px;
-            border: none;
-            cursor: pointer;
-        }
-
-        .btn:hover {
-            background-color: var(--accent);
-        }
-
-        /* RSVP Form */
-        .form-group {
-            margin-bottom: 15px;
-            text-align: left;
-        }
-
-        .form-group label {
-            display: block;
-            font-size: 0.85rem;
-            margin-bottom: 5px;
-            color: var(--heading-color);
-        }
-
-        .form-control {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid var(--primary-light);
-            border-radius: 8px;
-            font-family: inherit;
-            font-size: 0.9rem;
-            outline: none;
-        }
-
-        .form-control:focus {
-            border-color: var(--primary);
-        }
-
-        /* Footer */
-        footer {
-            text-align: center;
-            padding: 30px 20px;
-            background-color: var(--bg-color);
-            font-size: 0.8rem;
-            color: #888;
-            border-top: 1px solid var(--primary-light);
-        }
-    </style>
-</head>
-<body>
-
-    <div class="main-wrapper">
-        
-        <!-- Hero / Header Section -->
-        <header class="hero">
-            <p class="hero-subtitle">Undangan Pernikahan</p>
-            <h1 class="hero-title">Romeo & Juliet</h1>
-            <p class="hero-date">Sabtu, 24 Oktober 2026</p>
-        </header>
-
-        <!-- Quote / Intro Section -->
-        <section>
-            <p style="font-style: italic; font-size: 0.9rem; color: #666;">
-                "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya."
-            </p>
-        </section>
-
-        <!-- Couples Section -->
-        <section style="background-color: #fff;">
-            <h2 class="section-title">Mempelai</h2>
-            <div class="divider"></div>
-
-            <div class="couple-card">
-                <img src="[https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80](https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80)" alt="Mempelai Pria" class="couple-img">
-                <h3 class="couple-name">Romeo Montague</h3>
-                <p class="couple-parents">Putra Pertama dari<br>Bpk. Lord Montague & Ibu Lady Montague</p>
-            </div>
-
-            <div class="and-symbol">&</div>
-
-            <div class="couple-card">
-                <img src="[https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80](https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80)" alt="Mempelai Wanita" class="couple-img">
-                <h3 class="couple-name">Juliet Capulet</h3>
-                <p class="couple-parents">Putri Kedua dari<br>Bpk. Lord Capulet & Ibu Lady Capulet</p>
-            </div>
-        </section>
-
-        <!-- Event Detail Section -->
-        <section>
-            <h2 class="section-title">Rangkaian Acara</h2>
-            <div class="divider"></div>
-
-            <!-- Akad Nikah -->
-            <div class="event-card">
-                <h3 class="event-title">Akad Nikah</h3>
-                <p class="event-info"><strong>Tanggal:</strong> Sabtu, 24 Oktober 2026</p>
-                <p class="event-info"><strong>Waktu:</strong> 08.00 WIB - Selesai</p>
-                <p class="event-info"><strong>Lokasi:</strong> Masjid Agung Kota, Jakarta</p>
-            </div>
-
-            <!-- Resepsi -->
-            <div class="event-card">
-                <h3 class="event-title">Resepsi Pernikahan</h3>
-                <p class="event-info"><strong>Tanggal:</strong> Sabtu, 24 Oktober 2026</p>
-                <p class="event-info"><strong>Waktu:</strong> 11.00 - 14.00 WIB</p>
-                <p class="event-info"><strong>Lokasi:</strong> Grand Ballroom Hotel Indonesia, Jakarta</p>
-                
-                <a href="[https://maps.google.com](https://maps.google.com)" target="_blank" class="btn">Petunjuk Lokasi (Google Maps)</a>
-            </div>
-        </section>
-
-        <!-- RSVP & Ucapan -->
-        <section style="background-color: #fff;">
-            <h2 class="section-title">Konfirmasi Kehadiran</h2>
-            <div class="divider"></div>
-
-            <form id="rsvpForm">
-                <div class="form-group">
-                    <label for="nama">Nama Lengkap</label>
-                    <input type="text" id="nama" class="form-control" placeholder="Masukkan nama Anda" required>
-                </div>
-
-                <div class="form-group">
-                    <label for="kehadiran">Status Kehadiran</label>
-                    <select id="kehadiran" class="form-control" required>
-                        <option value="">-- Pilih Kehadiran --</option>
-                        <option value="Hadir">Hadir</option>
-                        <option value="Tidak Hadir">Tidak Dapat Hadir</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="pesan">Pesan & Doa Ucapan</label>
-                    <textarea id="pesan" class="form-control" rows="4" placeholder="Tuliskan ucapan & doa untuk mempelai..."></textarea>
-                </div>
-
-                <button type="submit" class="btn" style="width: 100%;">Kirim Konfirmasi</button>
-            </form>
-        </section>
-
-        <!-- Footer -->
-        <footer>
-            <p>Terima kasih atas doa & restu Anda</p>
-            <p style="margin-top: 5px; font-weight: 600;">Romeo & Juliet</p>
-        </footer>
-
-    </div>
-
-    <script>
-        document.getElementById('rsvpForm').addEventListener('submit', function(e) {
-            e.preventDefault();
-            const nama = document.getElementById('nama').value;
-            const kehadiran = document.getElementById('kehadiran').value;
-            
-            alert(`Terima kasih, ${nama}! Konfirmasi kehadiran Anda (${kehadiran}) telah tersimpan.`);
-            this.reset();
-        });
-    </script>
+    // Form submission
+    function submitForm(event) {
+      event.preventDefault();
+      alert('Terima kasih atas ucapan dan konfirmasinya!');
+      event.target.reset();
+    }
+  </script>
 </body>
 </html>
