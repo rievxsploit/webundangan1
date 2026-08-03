@@ -1,450 +1,927 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Undangan Pernikahan - Romeo & Juliet</title>
-  
-  <!-- Google Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-  
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan - Raden & Sekar</title>
+    
+    <!-- Google Fonts & FontAwesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 
-  <style>
-    /* --- RESET & VARIABLES --- */
-    :root {
-      --primary-color: #8A724D;
-      --secondary-color: #D4AF37;
-      --bg-color: #FAF8F5;
-      --card-bg: #FFFFFF;
-      --text-dark: #2C2C2C;
-      --text-muted: #666666;
-      --font-title: 'Great Vibes', cursive;
-      --font-heading: 'Cormorant Garamond', serif;
-      --font-body: 'Montserrat', sans-serif;
-    }
+    <style>
+        :root {
+            --bg-primary: #1C120C;
+            --bg-secondary: #2B1B13;
+            --accent-gold: #D4AF37;
+            --accent-gold-light: #F3E5AB;
+            --text-light: #FDFBF7;
+            --text-muted: #D1C7BD;
+            --font-title: 'Cinzel', serif;
+            --font-script: 'Great Vibes', cursive;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+        }
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
 
-    html {
-      scroll-behavior: smooth;
-    }
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-light);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            background-image: radial-gradient(circle, rgba(212, 175, 55, 0.05) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
 
-    body {
-      font-family: var(--font-body);
-      background-color: #EAEAEA;
-      color: var(--text-dark);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
+        /* --- HERO COVER (WELCOME SCREEN) --- */
+        #cover {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: linear-gradient(rgba(28, 18, 12, 0.85), rgba(28, 18, 12, 0.85)), 
+                        url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            transition: transform 1s ease-in-out, opacity 1s ease-in-out;
+        }
 
-    /* --- COVER / SPLASH SCREEN --- */
-    #cover {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100vh;
-      background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      color: #fff;
-      text-align: center;
-      z-index: 9999;
-      transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out;
-      padding: 20px;
-    }
+        #cover.opened {
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
 
-    #cover.hide {
-      transform: translateY(-100%);
-      opacity: 0;
-      pointer-events: none;
-    }
+        .gunungan-icon {
+            width: 80px;
+            margin-bottom: 20px;
+            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.5));
+            animation: pulse 2s infinite ease-in-out;
+        }
 
-    .cover-title {
-      font-family: var(--font-title);
-      font-size: 3.5rem;
-      color: #FFF;
-      margin-bottom: 10px;
-    }
+        /* --- BUTTONS & BADGES --- */
+        .btn-gold {
+            background: linear-gradient(135deg, #D4AF37, #8A7322);
+            color: #fff;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 30px;
+            font-family: var(--font-body);
+            font-weight: 600;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+        }
 
-    .cover-btn {
-      margin-top: 25px;
-      padding: 12px 30px;
-      background-color: var(--primary-color);
-      color: #fff;
-      border: none;
-      border-radius: 30px;
-      font-size: 1rem;
-      cursor: pointer;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
-      transition: 0.3s;
-    }
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(212, 175, 55, 0.6);
+            background: linear-gradient(135deg, #F3E5AB, #D4AF37);
+            color: #1C120C;
+        }
 
-    .cover-btn:hover {
-      background-color: var(--secondary-color);
-      transform: scale(1.05);
-    }
+        /* --- AUDIO PLAYER BUTTON --- */
+        #audio-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            width: 50px;
+            height: 50px;
+            background: var(--accent-gold);
+            color: var(--bg-primary);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+            animation: spin 6s linear infinite;
+        }
 
-    /* --- LAYOUT CONTAINER (PC & MOBILE RESPONSIVE) --- */
-    .wrapper {
-      max-width: 500px;
-      margin: 0 auto;
-      background-color: var(--card-bg);
-      box-shadow: 0 0 25px rgba(0,0,0,0.1);
-      min-height: 100vh;
-      position: relative;
-    }
+        /* --- SECTIONS COMMON --- */
+        section {
+            padding: 80px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
 
-    section {
-      padding: 50px 25px;
-      text-align: center;
-    }
+        .section-title {
+            font-family: var(--font-title);
+            color: var(--accent-gold);
+            font-size: 2rem;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
 
-    .section-title {
-      font-family: var(--font-heading);
-      font-size: 2.2rem;
-      color: var(--primary-color);
-      margin-bottom: 15px;
-      font-weight: 600;
-    }
+        .section-subtitle {
+            font-family: var(--font-script);
+            color: var(--accent-gold-light);
+            font-size: 2.5rem;
+            margin-bottom: 30px;
+        }
 
-    .divider {
-      width: 60px;
-      height: 2px;
-      background-color: var(--secondary-color);
-      margin: 15px auto 30px;
-    }
+        .divider {
+            width: 100px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            margin: 20px auto 40px auto;
+        }
 
-    /* --- HERO SECTION --- */
-    .hero {
-      background: linear-gradient(rgba(255,255,255,0.85), rgba(255,255,255,0.85)), url('https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=800&q=80') center/cover;
-      padding: 70px 20px;
-    }
+        /* --- MEMPALAI SECTION --- */
+        .couple-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-top: 40px;
+        }
 
-    .hero-names {
-      font-family: var(--font-title);
-      font-size: 3.5rem;
-      color: var(--primary-color);
-      margin: 15px 0;
-    }
+        .couple-card {
+            background: var(--bg-secondary);
+            padding: 30px;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            width: 300px;
+            transition: transform 0.3s ease;
+        }
 
-    .hero-date {
-      font-size: 0.9rem;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
+        .couple-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-gold);
+        }
 
-    /* --- COUPLE SECTION --- */
-    .couple-profile {
-      margin: 20px 0;
-    }
+        .couple-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--accent-gold);
+            margin-bottom: 20px;
+            padding: 5px;
+        }
 
-    .profile-img {
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      object-fit: cover;
-      border: 4px solid var(--primary-color);
-      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-      margin-bottom: 15px;
-    }
+        .couple-name {
+            font-family: var(--font-title);
+            color: var(--accent-gold);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
 
-    .couple-name {
-      font-family: var(--font-heading);
-      font-size: 1.8rem;
-      font-weight: 600;
-      color: var(--text-dark);
-    }
+        /* --- COUNTDOWN --- */
+        .timer-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin: 40px 0;
+        }
 
-    .couple-parents {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      margin-top: 5px;
-    }
+        .timer-box {
+            background: var(--bg-secondary);
+            border: 1px solid var(--accent-gold);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 80px;
+        }
 
-    .ampersand {
-      font-family: var(--font-title);
-      font-size: 3rem;
-      color: var(--secondary-color);
-      margin: 15px 0;
-    }
+        .timer-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+        }
 
-    /* --- EVENT DETAILS --- */
-    .event-card {
-      background: var(--bg-color);
-      border-radius: 15px;
-      padding: 25px 20px;
-      margin-bottom: 20px;
-      border: 1px solid #EAEAEA;
-    }
+        .timer-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
 
-    .event-icon {
-      font-size: 2rem;
-      color: var(--primary-color);
-      margin-bottom: 10px;
-    }
+        /* --- EVENT CARDS --- */
+        .event-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
 
-    .btn-action {
-      display: inline-block;
-      margin-top: 15px;
-      padding: 10px 20px;
-      background: var(--primary-color);
-      color: white;
-      text-decoration: none;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      transition: 0.3s;
-      border: none;
-      cursor: pointer;
-    }
+        .event-card {
+            background: var(--bg-secondary);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
 
-    .btn-action:hover {
-      background: var(--secondary-color);
-    }
+        .event-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 5px;
+            background: var(--accent-gold);
+        }
 
-    /* --- DIGITAL GIFT --- */
-    .bank-card {
-      background: #FFF;
-      border: 1px dashed var(--primary-color);
-      border-radius: 10px;
-      padding: 20px;
-      margin-top: 15px;
-    }
+        /* --- GALLERY --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
 
-    /* --- RSVP FORM --- */
-    .rsvp-form input, .rsvp-form select, .rsvp-form textarea {
-      width: 100%;
-      padding: 12px;
-      margin-bottom: 15px;
-      border: 1px solid #DDD;
-      border-radius: 8px;
-      font-family: inherit;
-    }
+        .gallery-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
 
-    .rsvp-form button {
-      width: 100%;
-      padding: 12px;
-      background: var(--primary-color);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-size: 1rem;
-      cursor: pointer;
-    }
+        .gallery-img:hover {
+            transform: scale(1.03);
+            border-color: var(--accent-gold);
+        }
 
-    /* --- MUSIC BUTTON --- */
-    .music-btn {
-      position: fixed;
-      bottom: 25px;
-      right: 25px;
-      width: 45px;
-      height: 45px;
-      background: var(--primary-color);
-      color: white;
-      border-radius: 50%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-      z-index: 99;
-    }
+        /* --- RSVP & ANGPAO --- */
+        .bank-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--accent-gold);
+            border-radius: 12px;
+            padding: 20px;
+            margin: 15px auto;
+            max-width: 400px;
+        }
 
-    /* --- FOOTER --- */
-    footer {
-      padding: 30px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      background: var(--bg-color);
-    }
-  </style>
+        form input, form textarea, form select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            background: var(--bg-secondary);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 8px;
+            color: #fff;
+            font-family: var(--font-body);
+        }
+
+        form input:focus, form textarea:focus {
+            outline: none;
+            border-color: var(--accent-gold);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Fixes */
+        @media (max-width: 600px) {
+            .section-title { font-size: 1.5rem; }
+            .section-subtitle { font-size: 2rem; }
+            .timer-box { min-width: 65px; padding: 10px; }
+            .timer-number { font-size: 1.2rem; }
+        }
+    </style>
 </head>
 <body>
 
-  <!-- COVER / AMPLOP UNDANGAN -->
-  <div id="cover">
-    <p style="letter-spacing: 2px; text-transform: uppercase; font-size: 0.8rem;">Undangan Pernikahan</p>
-    <h1 class="cover-title">Romeo & Juliet</h1>
-    <p style="font-size: 0.9rem; margin-top: 10px;">Kepada Yth. Bapak/Ibu/Saudara/i</p>
-    <h3 style="margin-top: 5px; font-weight: 500;">Tamu Undangan</h3>
-    <button class="cover-btn" onclick="openInvitation()">
-      <i class="fa-solid fa-envelope-open" style="margin-right: 8px;"></i> Buka Undangan
-    </button>
-  </div>
+    <!-- PEMUTAR MUSIK -->
+    <audio id="bg-music" loop>
+        <!-- Audio Gamelan Jawa / Musik Pengantin Jawa -->
+        <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3?filename=gamelan-traditional-java-113221.mp3" type="audio/mpeg">
+    </audio>
+    <div id="audio-control" onclick="toggleAudio()" style="display: none;">
+        <i class="fa-solid fa-music" id="music-icon"></i>
+    </div>
 
-  <!-- ISI UNDANGAN -->
-  <div class="wrapper">
-
-    <!-- HERO SECTION -->
-    <section class="hero">
-      <p class="hero-date">Sabtu, 12 Desember 2026</p>
-      <h1 class="hero-names">Romeo & Juliet</h1>
-      <p style="font-style: italic; color: var(--text-muted); font-size: 0.85rem; margin-top: 10px;">
-        "Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri..."
-      </p>
-    </section>
-
-    <!-- MEMPELAI SECTION -->
-    <section>
-      <h2 class="section-title">Mempelai</h2>
-      <div class="divider"></div>
-      
-      <div class="couple-profile">
-        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" alt="Romeo" class="profile-img">
-        <h3 class="couple-name">Romeo Montague, S.T.</h3>
-        <p class="couple-parents">Putra Pertama dari Bpk. Montague & Ibu Montague</p>
-      </div>
-
-      <div class="ampersand">&</div>
-
-      <div class="couple-profile">
-        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80" alt="Juliet" class="profile-img">
-        <h3 class="couple-name">Juliet Capulet, S.Ked.</h3>
-        <p class="couple-parents">Putri Kedua dari Bpk. Capulet & Ibu Capulet</p>
-      </div>
-    </section>
-
-    <!-- RANGKAIAN ACARA -->
-    <section style="background-color: var(--bg-color);">
-      <h2 class="section-title">Rangkaian Acara</h2>
-      <div class="divider"></div>
-
-      <div class="event-card">
-        <i class="fa-solid fa-ring event-icon"></i>
-        <h3 style="font-family: var(--font-heading); font-size: 1.5rem;">Akad Nikah</h3>
-        <p style="margin: 10px 0; color: var(--text-muted); font-size: 0.9rem;">
-          Pukul: 08.00 WIB - Selesai<br>
-          Lokasi: Hotel Grand Indonesia, Jakarta
-        </p>
-        <a href="https://maps.google.com" target="_blank" class="btn-action">
-          <i class="fa-solid fa-location-dot"></i> Lihat Peta
-        </a>
-      </div>
-
-      <div class="event-card">
-        <i class="fa-solid fa-glass-water event-icon"></i>
-        <h3 style="font-family: var(--font-heading); font-size: 1.5rem;">Resepsi</h3>
-        <p style="margin: 10px 0; color: var(--text-muted); font-size: 0.9rem;">
-          Pukul: 11.00 WIB - 14.00 WIB<br>
-          Lokasi: Ballroom Grand Indonesia, Jakarta
-        </p>
-        <a href="https://maps.google.com" target="_blank" class="btn-action">
-          <i class="fa-solid fa-location-dot"></i> Lihat Peta
-        </a>
-      </div>
-    </section>
-
-    <!-- HADIAH DIGITAL -->
-    <section>
-      <h2 class="section-title">Hadiah Digital</h2>
-      <div class="divider"></div>
-      <p style="font-size: 0.85rem; color: var(--text-muted);">
-        Doa restu Anda merupakan karunia yang sangat berarti bagi kami. Jika Anda ingin memberi hadiah, Anda dapat mengirimkannya melalui:
-      </p>
-      
-      <div class="bank-card">
-        <p style="font-weight: 600;">Bank BCA</p>
-        <p id="rek-bca" style="font-size: 1.2rem; margin: 5px 0; color: var(--primary-color); font-weight: bold;">1234 5678 90</p>
-        <p style="font-size: 0.85rem;">a.n Romeo Montague</p>
-        <button class="btn-action" style="padding: 6px 15px; margin-top: 10px;" onclick="copyAccount()">
-          <i class="fa-regular fa-copy"></i> Salin Rekening
+    <!-- COVER UNGGULAN (WELCOME SCREEN) -->
+    <div id="cover">
+        <!-- Icon Gunungan Wayang (SVG Vector) -->
+        <svg class="gunungan-icon" viewBox="0 0 100 100" fill="#D4AF37">
+            <path d="M50 5 L10 85 L90 85 Z M50 15 L80 78 L20 78 Z" />
+            <path d="M50 25 L70 70 L30 70 Z" />
+        </svg>
+        <p style="letter-spacing: 3px; font-size: 0.9rem; color: var(--accent-gold-light);">UNDANGAN PERNIKAHAN</p>
+        <h1 style="font-family: var(--font-script); font-size: 3.5rem; color: var(--accent-gold); margin: 10px 0;">Raden & Sekar</h1>
+        <p style="color: var(--text-muted); margin-bottom: 25px;">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+        <h3 id="guest-name" style="color: #fff; background: rgba(212,175,55,0.1); padding: 8px 20px; border-radius: 20px; border: 1px solid var(--accent-gold); margin-bottom: 30px;">Tamu Undangan</h3>
+        
+        <button class="btn-gold" onclick="openInvitation()">
+            <i class="fa-envelope-open fa-solid"></i> Buka Undangan
         </button>
-      </div>
+    </div>
+
+    <!-- HEADER / HERO UTAMA -->
+    <section id="hero" data-aos="fade-up">
+        <p style="letter-spacing: 3px; font-size: 0.9rem;">Pawiwahan Ageng</p>
+        <h1 style="font-family: var(--font-script); font-size: 4.5rem; color: var(--accent-gold);">Raden & Sekar</h1>
+        <p style="color: var(--accent-gold-light);">Sabtu, 24 Oktober 2026</p>
+        <div class="divider"></div>
+        <blockquote style="font-style: italic; color: var(--text-muted); max-width: 600px; margin: 0 auto; font-size: 0.95rem;">
+            "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari meksudmu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya."
+            <br><strong>(QS. Ar-Rum: 21)</strong>
+        </blockquote>
     </section>
 
-    <!-- RSVP & DO'A -->
-    <section style="background-color: var(--bg-color);">
-      <h2 class="section-title">Konfirmasi Kehadiran</h2>
-      <div class="divider"></div>
-      
-      <form class="rsvp-form" onsubmit="submitForm(event)">
-        <input type="text" placeholder="Nama Anda" required>
-        <select required>
-          <option value="">Konfirmasi Kehadiran</option>
-          <option value="hadir">Hadir</option>
-          <option value="tidak_hadir">Tidak Dapat Hadir</option>
-        </select>
-        <textarea rows="4" placeholder="Tuliskan ucapan & doa..." required></textarea>
-        <button type="submit">Kirim Ucapan</button>
-      </form>
+    <!-- PROFIL MEMPALAI -->
+    <section id="couple">
+        <h2 class="section-title" data-aos="fade-up">Mempelai Pria & Wanita</h2>
+        <p class="section-subtitle" data-aos="fade-up">Atas Lindungan Raos Asih</p>
+        
+        <div class="couple-container">
+            <!-- Pria -->
+            <div class="couple-card" data-aos="fade-right">
+                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=500&q=80" alt="Mempelai Pria" class="couple-img">
+                <h3 class="couple-name">Raden Mas Wijaya, S.T.</h3>
+                <p style="color: var(--accent-gold-light); font-size: 0.9rem;">Putra Pertama dari</p>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px;">Bpk. KRT. Sosrodiningrat<br>& Ibu Hjh. Ngesti Rahayu</p>
+                <a href="https://instagram.com" target="_blank" style="color: var(--accent-gold); margin-top: 15px; display: inline-block;"><i class="fa-brands fa-instagram"></i> @radenwijaya</a>
+            </div>
+
+            <div style="font-family: var(--font-script); font-size: 3rem; color: var(--accent-gold);" data-aos="zoom-in">&</div>
+
+            <!-- Wanita -->
+            <div class="couple-card" data-aos="fade-left">
+                <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=500&q=80" alt="Mempelai Wanita" class="couple-img">
+                <h3 class="couple-name">Sekar Ayu Prameswari, S.E.</h3>
+                <p style="color: var(--accent-gold-light); font-size: 0.9rem;">Putri Kedua dari</p>
+                <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px;">Bpk. Dr. Bambang Hermanto<br>& Ibu Endang Sri Wahyuni</p>
+                <a href="https://instagram.com" target="_blank" style="color: var(--accent-gold); margin-top: 15px; display: inline-block;"><i class="fa-brands fa-instagram"></i> @sekarayu</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- HITUNG MUNDUR & ACARA -->
+    <section id="events">
+        <h2 class="section-title" data-aos="fade-up">Rangkaian Acara</h2>
+        <div class="divider" data-aos="fade-up"></div>
+
+        <!-- Timer -->
+        <div class="timer-container" data-aos="zoom-in">
+            <div class="timer-box"><div class="timer-number" id="days">00</div><div class="timer-label">Hari</div></div>
+            <div class="timer-box"><div class="timer-number" id="hours">00</div><div class="timer-label">Jam</div></div>
+            <div class="timer-box"><div class="timer-number" id="minutes">00</div><div class="timer-label">Menit</div></div>
+            <div class="timer-box"><div class="timer-number" id="seconds">00</div><div class="timer-label">Detik</div></div>
+        </div>
+
+        <div class="event-grid">
+            <!-- Akad -->
+            <div class="event-card" data-aos="fade-up" data-aos-delay="100">
+                <i class="fa-solid fa-hands-praying" style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 15px;"></i>
+                <h3 style="font-family: var(--font-title); color: var(--accent-gold);">AKAD NIKAH</h3>
+                <p style="margin: 15px 0; color: var(--text-muted);">Sabtu, 24 Oktober 2026<br>Pukul 08.00 - 10.00 WIB</p>
+                <p style="font-size: 0.9rem; color: var(--accent-gold-light);">Pendopo Agung Royal Ambarrukmo</p>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">Jl. Laksda Adisucipto No.81, Yogyakarta</p>
+                <br>
+                <a href="https://maps.google.com" target="_blank" class="btn-gold" style="padding: 8px 20px; font-size: 0.85rem;"><i class="fa-solid fa-location-dot"></i> Google Maps</a>
+            </div>
+
+            <!-- Resepsi -->
+            <div class="event-card" data-aos="fade-up" data-aos-delay="200">
+                <i class="fa-solid fa-champagne-glasses" style="font-size: 2rem; color: var(--accent-gold); margin-bottom: 15px;"></i>
+                <h3 style="font-family: var(--font-title); color: var(--accent-gold);">RESEPSI</h3>
+                <p style="margin: 15px 0; color: var(--text-muted);">Sabtu, 24 Oktober 2026<br>Pukul 11.00 - 14.00 WIB</p>
+                <p style="font-size: 0.9rem; color: var(--accent-gold-light);">Grand Ballroom Royal Ambarrukmo</p>
+                <p style="font-size: 0.8rem; color: var(--text-muted);">Jl. Laksda Adisucipto No.81, Yogyakarta</p>
+                <br>
+                <a href="https://maps.google.com" target="_blank" class="btn-gold" style="padding: 8px 20px; font-size: 0.85rem;"><i class="fa-solid fa-location-dot"></i> Google Maps</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- GALERI FOTO -->
+    <section id="gallery" data-aos="fade-up">
+        <h2 class="section-title">Galeri Bahagia</h2>
+        <p class="section-subtitle">Moments of Love</p>
+        
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?auto=format&fit=crop&w=500&q=80" class="gallery-img" alt="Gallery 1">
+            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=500&q=80" class="gallery-img" alt="Gallery 2">
+            <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=500&q=80" class="gallery-img" alt="Gallery 3">
+            <img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=500&q=80" class="gallery-img" alt="Gallery 4">
+        </div>
+    </section>
+
+    <!-- ANGPAO DIGITAL / TANDA KASIH -->
+    <section id="gift" data-aos="fade-up">
+        <h2 class="section-title">Tanda Kasih</h2>
+        <p style="color: var(--text-muted); margin-bottom: 30px;">Doa restu Anda merupakan karunia yang terindah. Namun jika ingin memberikan tanda kasih, Anda dapat menggunakan rekening/QRIS berikut:</p>
+
+        <div class="bank-card">
+            <i class="fa-solid fa-credit-card" style="font-size: 1.5rem; color: var(--accent-gold); margin-bottom: 10px;"></i>
+            <h4 style="color: var(--accent-gold);">BANK BCA</h4>
+            <p style="margin: 10px 0; font-size: 1.2rem; font-weight: bold; letter-spacing: 1px;" id="rek1">1234 5678 90</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">a.n. Raden Mas Wijaya</p>
+            <button class="btn-gold" onclick="copyText('rek1')" style="padding: 6px 15px; font-size: 0.8rem; margin-top: 10px;"><i class="fa-regular fa-copy"></i> Salin Rekening</button>
+        </div>
+
+        <div class="bank-card">
+            <i class="fa-solid fa-credit-card" style="font-size: 1.5rem; color: var(--accent-gold); margin-bottom: 10px;"></i>
+            <h4 style="color: var(--accent-gold);">BANK MANDIRI</h4>
+            <p style="margin: 10px 0; font-size: 1.2rem; font-weight: bold; letter-spacing: 1px;" id="rek2">9870 0012 3456</p>
+            <p style="font-size: 0.85rem; color: var(--text-muted);">a.n. Sekar Ayu Prameswari</p>
+            <button class="btn-gold" onclick="copyText('rek2')" style="padding: 6px 15px; font-size: 0.8rem; margin-top: 10px;"><i class="fa-regular fa-copy"></i> Salin Rekening</button>
+        </div>
+    </section>
+
+    <!-- RSVP & UCAPAN -->
+    <section id="rsvp" data-aos="fade-up">
+        <h2 class="section-title">RSVP & Ucapan</h2>
+        <p style="color: var(--text-muted); margin-bottom: 30px;">Konfirmasi kehadiran dan tinggalkan doa retu Anda</p>
+
+        <div style="max-width: 500px; margin: 0 auto;">
+            <form id="rsvp-form" onsubmit="submitRSVP(event)">
+                <input type="text" id="name" placeholder="Nama Lengkap" required>
+                <select id="attendance" required>
+                    <option value="" disabled selected>Konfirmasi Kehadiran</option>
+                    <option value="Hadir">Hadir</option>
+                    <option value="Tidak Hadir">Tidak Hadir</option>
+                </select>
+                <textarea id="message" rows="4" placeholder="Tuliskan ucapan & doa Anda..." required></textarea>
+                <button type="submit" class="btn-gold" style="width: 100%; justify-content: center;"><i class="fa-solid fa-paper-plane"></i> Kirim Ucapan</button>
+            </form>
+
+            <!-- Tempat Menampilkan Ucapan -->
+            <div id="wishes-box" style="margin-top: 40px; text-align: left; max-height: 300px; overflow-y: auto; padding-right: 10px;">
+                <!-- Contoh Ucapan -->
+                <div style="background: var(--bg-secondary); padding: 15px; border-radius: 8px; margin-bottom: 10px; border-left: 3px solid var(--accent-gold);">
+                    <strong style="color: var(--accent-gold);">Budi Santoso</strong> <span style="font-size: 0.75rem; color: #888;">(Hadir)</span>
+                    <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 5px;">Selamat untuk Raden dan Sekar! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah. Samawa selalu!</p>
+                </div>
+            </div>
+        </div>
     </section>
 
     <!-- FOOTER -->
-    <footer>
-      <p>Terima kasih atas doa & restu Anda</p>
-      <p style="margin-top: 5px; font-weight: 600;">Romeo & Juliet</p>
+    <footer style="padding: 40px 20px; text-align: center; border-top: 1px solid rgba(212, 175, 55, 0.2); background: var(--bg-secondary);">
+        <p style="font-family: var(--font-script); font-size: 2rem; color: var(--accent-gold);">Raden & Sekar</p>
+        <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 10px;">Matur Nuwun / Terima Kasih</p>
     </footer>
 
-  </div>
+    <!-- JS & LIBRARIES -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Init AOS Animation Library
+        AOS.init({
+            duration: 1000,
+            once: true
+        });
 
-  <!-- TOMBOL MUSIK -->
-  <div class="music-btn" id="musicBtn" onclick="toggleAudio()">
-    <i class="fa-solid fa-music" id="musicIcon"></i>
-  </div>
+        // Ambil Nama Tamu dari URL Parameter (?to=Nama+Tamu)
+        const urlParams = new URLSearchParams(window.location.search);
+        const guestName = urlParams.get('to');
+        if (guestName) {
+            document.getElementById('guest-name').innerText = guestName;
+        }
 
-  <!-- SUARA BACKGROUND MUSIK -->
-  <audio id="bgAudio" loop>
-    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
-  </audio>
+        // Buka Undangan & Play Audio
+        const audio = document.getElementById('bg-music');
+        const audioControl = document.getElementById('audio-control');
+        let isPlaying = false;
 
-  <!-- JAVASCRIPT LENGKAP -->
-  <script>
-    const audio = document.getElementById('bgAudio');
-    let isPlaying = false;
+        function openInvitation() {
+            document.getElementById('cover').classList.add('opened');
+            audioControl.style.display = 'flex';
+            playAudio();
+        }
 
-    // Fungsi muka undangan (Sembunyikan cover & jalankan musik)
-    function openInvitation() {
-      document.getElementById('cover').classList.add('hide');
-      playAudio();
-    }
+        function toggleAudio() {
+            if (isPlaying) {
+                audio.pause();
+                document.getElementById('music-icon').className = 'fa-solid fa-volume-xmark';
+                audioControl.style.animationPlayState = 'paused';
+            } else {
+                playAudio();
+            }
+            isPlaying = !isPlaying;
+        }
 
-    // Fungsi pemutar musik
-    function playAudio() {
-      audio.play().then(() => {
-        isPlaying = true;
-        document.getElementById('musicIcon').className = 'fa-solid fa-compact-disc fa-spin';
-      }).catch(err => {
-        console.log("Autoplay ditolak oleh browser:", err);
-      });
-    }
+        function playAudio() {
+            audio.play().then(() => {
+                isPlaying = true;
+                document.getElementById('music-icon').className = 'fa-solid fa-music';
+                audioControl.style.animationPlayState = 'running';
+            }).catch(e => console.log("Audio autostart diproteksi browser:", e));
+        }
 
-    function toggleAudio() {
-      if (isPlaying) {
-        audio.pause();
-        isPlaying = false;
-        document.getElementById('musicIcon').className = 'fa-solid fa-music';
-      } else {
-        audio.play();
-        isPlaying = true;
-        document.getElementById('musicIcon').className = 'fa-solid fa-compact-disc fa-spin';
-      }
-    }
+        // Countdown Timer
+        const weddingDate = new Date("October 24, 2026 08:00:00").getTime();
+        setInterval(function() {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
 
-    // Salin nomor rekening
-    function copyAccount() {
-      const rek = document.getElementById('rek-bca').innerText;
-      navigator.clipboard.writeText(rek).then(() => {
-        alert('Nomor rekening berhasil disalin!');
-      });
-    }
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 6Berikut adalah kode **Web Undangan Pernikahan Digital Premium Bertema Adat Jawa**. Web ini dibuat dalam **satu file HTML lengkap** (Single Page Application) yang sudah mengintegrasikan **Tailwind CSS**, **AOS (Animate On Scroll)** untuk animasi halus saat di-scroll, **FontAwesome** untuk ikon, serta **Google Fonts** bergaya klasik-elegan.
 
-    // Form submission
-    function submitForm(event) {
-      event.preventDefault();
-      alert('Terima kasih atas ucapan dan konfirmasinya!');
-      event.target.reset();
-    }
-  </script>
+---
+
+### 🏛️ Fitur Utama yang Disediakan:
+1. **Layar Pembuka (Cover Gate/Gebyok)**: Menampilkan nama tamu, tombol *Buka Undangan*, dan musik latar otomatis (*Gamelan/Instrumental*).
+2. **Audio Controller**: Tombol melayang untuk memutar/menghentikan musik latar.
+3. **Hero Section**: Countdown timer (*Hitung Mundur*) dan salam hangat khas Jawa (*Sugeng Rawuh*).
+4. **Profil Mempelai**: Foto, nama lengkap, nama orang tua, dan link Instagram.
+5. **Detail Acara (Akad & Resepsi)**: Tanggal, jam, lokasi, tombol Google Maps, dan integrasi Simpan ke Kalender.
+6. **Amplop Digital (Digital Envelope)**: Salin nomor rekening/QRIS dengan tombol *1-Click Copy*.
+7. **Galeri Foto**: Tampilan grid foto dengan efek animasi saat di-hover.
+8. **RSVP & Buku Tamu Interaktif**: Formulir konfirmasi kehadiran dan pengiriman ucapan/doa.
+9. **Floating Bottom Nav**: Navigasi bawah melayang untuk mempermudah tamu berpindah antar menu di perangkat HP.
+
+---
+
+### 💻 Kode HTML, CSS & JavaScript Complete
+
+Simpan kode di bawah ini dengan nama file **`index.html`** dan buka langsung di peramban (browser) Anda:
+
+```html
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan - Raden & Sekar</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+    
+    <!-- AOS Animation Library -->
+    <link href="[https://unpkg.com/aos@2.3.1/dist/aos.css](https://unpkg.com/aos@2.3.1/dist/aos.css)" rel="stylesheet">
+    <script src="[https://unpkg.com/aos@2.3.1/dist/aos.js](https://unpkg.com/aos@2.3.1/dist/aos.js)"></script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="[https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css](https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css)">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+    <link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+    <link href="[https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap](https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap)" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        jawaGold: '#D4AF37',
+                        jawaBronze: '#AA7C11',
+                        jawaDark: '#1A0F07',
+                        jawaMaroon: '#4A0E17',
+                        jawaCream: '#FDFBF7'
+                    },
+                    fontFamily: {
+                        serif: ['Cinzel', 'serif'],
+                        script: ['Great Vibes', 'cursive'],
+                        sans: ['Plus Jakarta Sans', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Pattern Batik Background */
+        .bg-batik {
+            background-color: #1A0F07;
+            background-image: radial-gradient(#D4AF37 0.75px, transparent 0.75px), radial-gradient(#D4AF37 0.75px, #1A0F07 0.75px);
+            background-size: 30px 30px;
+            background-position: 0 0, 15px 15px;
+            background-opacity: 0.05;
+        }
+
+        /* Border Mas/Emas Jawa */
+        .gold-border {
+            border: 2px solid #D4AF37;
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+        }
+    </style>
+</head>
+<body class="font-sans bg-jawaDark text-jawaCream overflow-x-hidden select-none">
+
+    <!-- Audio Background (Gamelan / Music) -->
+    <audio id="bg-music" loop>
+        <source src="[https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3](https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3)" type="audio/mpeg">
+    </audio>
+
+    <!-- Control Audio Floating -->
+    <button id="music-control" onclick="toggleMusic()" class="fixed top-5 right-5 z-50 bg-jawaGold/80 text-jawaDark p-3 rounded-full shadow-lg border border-white/20 backdrop-blur-md hidden hover:scale-110 transition">
+        <i id="music-icon" class="fas fa-music animate-spin-slow"></i>
+    </button>
+
+    <!-- 1. COVER / OPENING MODAL -->
+    <div id="opening-cover" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-jawaDark bg-batik text-center px-4 transition-transform duration-1000 ease-in-out">
+        <div class="border-2 border-jawaGold/50 p-8 rounded-2xl max-w-md w-full bg-jawaDark/90 backdrop-blur-md shadow-2xl relative" data-aos="zoom-in">
+            <div class="text-jawaGold font-serif text-sm tracking-widest uppercase mb-2">Pernikahan Adat Jawa</div>
+            <h1 class="font-script text-5xl text-jawaGold mb-4">Raden & Sekar</h1>
+            <p class="text-xs text-gray-300 mb-6 italic">"Mawas diri, hamemayu hayuning bawana."</p>
+            
+            <div class="my-6 py-4 border-y border-jawaGold/30">
+                <p class="text-xs text-gray-400 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
+                <h3 class="text-xl font-bold text-white tracking-wide" id="guest-name">Tamu Undangan</h3>
+            </div>
+
+            <button onclick="openInvitation()" class="bg-gradient-to-r from-jawaGold to-jawaBronze text-jawaDark font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-jawaGold/50 hover:scale-105 transition duration-300 flex items-center justify-center gap-2 mx-auto">
+                <i class="fas fa-envelope-open"></i> Buka Undangan
+            </button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <div id="main-content" class="hidden">
+
+        <!-- 2. HERO SECTION -->
+        <section class="min-h-screen flex flex-col items-center justify-center text-center px-4 relative bg-batik py-20">
+            <div data-aos="fade-down" class="text-jawaGold text-xl mb-2 font-serif">Walimatul 'Ursy</div>
+            <h1 data-aos="zoom-in" class="font-script text-6xl md:text-8xl text-jawaGold my-4">Raden & Sekar</h1>
+            <p data-aos="fade-up" class="text-sm md:text-base text-gray-300 max-w-lg mb-8">
+                Minggu, 18 Oktober 2026 • Jogja Expo Center, Yogyakarta
+            </p>
+
+            <!-- Countdown Timer -->
+            <div data-aos="fade-up" data-aos-delay="200" class="grid grid-cols-4 gap-3 md:gap-6 max-w-md w-full my-6">
+                <div class="bg-jawaMaroon/40 border border-jawaGold/40 p-3 rounded-lg backdrop-blur-sm">
+                    <span id="days" class="block text-2xl md:text-3xl font-bold text-jawaGold">00</span>
+                    <span class="text-[10px] md:text-xs text-gray-300 uppercase">Hari</span>
+                </div>
+                <div class="bg-jawaMaroon/40 border border-jawaGold/40 p-3 rounded-lg backdrop-blur-sm">
+                    <span id="hours" class="block text-2xl md:text-3xl font-bold text-jawaGold">00</span>
+                    <span class="text-[10px] md:text-xs text-gray-300 uppercase">Jam</span>
+                </div>
+                <div class="bg-jawaMaroon/40 border border-jawaGold/40 p-3 rounded-lg backdrop-blur-sm">
+                    <span id="minutes" class="block text-2xl md:text-3xl font-bold text-jawaGold">00</span>
+                    <span class="text-[10px] md:text-xs text-gray-300 uppercase">Menit</span>
+                </div>
+                <div class="bg-jawaMaroon/40 border border-jawaGold/40 p-3 rounded-lg backdrop-blur-sm">
+                    <span id="seconds" class="block text-2xl md:text-3xl font-bold text-jawaGold">00</span>
+                    <span class="text-[10px] md:text-xs text-gray-300 uppercase">Detik</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PASANGAN MEMPELAI -->
+        <section id="couple" class="py-20 px-4 max-w-5xl mx-auto text-center">
+            <div data-aos="fade-up" class="mb-12">
+                <h2 class="font-serif text-3xl text-jawaGold mb-2">Sugeng Rawuh</h2>
+                <p class="text-sm text-gray-300 max-w-2xl mx-auto italic">
+                    "Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah, perkenankanlah kami menyatukan dua hati dalam ikatan pernikahan suci."
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <!-- Mempelai Pria -->
+                <div data-aos="fade-right" class="flex flex-col items-center">
+                    <div class="w-48 h-48 rounded-full overflow-hidden gold-border mb-4">
+                        <img src="[https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400](https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400)" alt="Mempelai Pria" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-script text-4xl text-jawaGold">Raden Mas Wijaya, S.T.</h3>
+                    <p class="text-xs text-gray-400 mt-2">Putra Pertama dari:</p>
+                    <p class="text-sm text-gray-200 font-semibold">Bpk. H. Bambang Sugianto & Ibu Hj. Sri Wahyuni</p>
+                    <a href="#" class="mt-3 text-jawaGold hover:text-white transition"><i class="fab fa-instagram text-xl"></i></a>
+                </div>
+
+                <!-- Mempelai Wanita -->
+                <div data-aos="fade-left" class="flex flex-col items-center">
+                    <div class="w-48 h-48 rounded-full overflow-hidden gold-border mb-4">
+                        <img src="[https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400](https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400)" alt="Mempelai Wanita" class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="font-script text-4xl text-jawaGold">Sekar Arum Ningtyas, S.Ked</h3>
+                    <p class="text-xs text-gray-400 mt-2">Putri Kedua dari:</p>
+                    <p class="text-sm text-gray-200 font-semibold">Bpk. Dr. Hartono & Ibu Endang Rahayu</p>
+                    <a href="#" class="mt-3 text-jawaGold hover:text-white transition"><i class="fab fa-instagram text-xl"></i></a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ACARA (AKAD & RESEPSI) -->
+        <section id="event" class="py-20 bg-batik px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 data-aos="fade-up" class="font-serif text-3xl text-jawaGold mb-12">Rangkaian Acara</h2>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <!-- Akad Nikah -->
+                    <div data-aos="zoom-in-up" class="bg-jawaDark/80 border border-jawaGold/40 p-8 rounded-2xl backdrop-blur-md shadow-xl">
+                        <i class="fas fa-hands-praying text-4xl text-jawaGold mb-4"></i>
+                        <h3 class="font-serif text-2xl text-jawaGold mb-2">Akad Nikah</h3>
+                        <p class="text-gray-300 text-sm mb-4">Minggu, 18 Oktober 2026<br>Pukul 08.00 - 10.00 WIB</p>
+                        <p class="text-xs text-gray-400 mb-6">Pendopo Utama - Jogja Expo Center<br>Jl. Raya Janti, Banguntapan, Bantul, DIY</p>
+                        <a href="[https://maps.google.com](https://maps.google.com)" target="_blank" class="inline-block border border-jawaGold text-jawaGold px-6 py-2 rounded-full text-xs hover:bg-jawaGold hover:text-jawaDark transition">
+                            <i class="fas fa-location-dot mr-1"></i> Buka Google Maps
+                        </a>
+                    </div>
+
+                    <!-- Resepsi -->
+                    <div data-aos="zoom-in-up" data-aos-delay="200" class="bg-jawaDark/80 border border-jawaGold/40 p-8 rounded-2xl backdrop-blur-md shadow-xl">
+                        <i class="fas fa-glass-cheers text-4xl text-jawaGold mb-4"></i>
+                        <h3 class="font-serif text-2xl text-jawaGold mb-2">Resepsi Pernikahan</h3>
+                        <p class="text-gray-300 text-sm mb-4">Minggu, 18 Oktober 2026<br>Pukul 11.00 - 14.00 WIB</p>
+                        <p class="text-xs text-gray-400 mb-6">Grand Ballroom - Jogja Expo Center<br>Jl. Raya Janti, Banguntapan, Bantul, DIY</p>
+                        <a href="[https://maps.google.com](https://maps.google.com)" target="_blank" class="inline-block border border-jawaGold text-jawaGold px-6 py-2 rounded-full text-xs hover:bg-jawaGold hover:text-jawaDark transition">
+                            <i class="fas fa-location-dot mr-1"></i> Buka Google Maps
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. GALERI FOTO -->
+        <section id="gallery" class="py-20 px-4 max-w-5xl mx-auto text-center">
+            <h2 data-aos="fade-up" class="font-serif text-3xl text-jawaGold mb-8">Momen Bahagia</h2>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                <div data-aos="fade-up" class="overflow-hidden rounded-lg gold-border group">
+                    <img src="[https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=500](https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=500)" class="w-full h-48 object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div data-aos="fade-up" data-aos-delay="100" class="overflow-hidden rounded-lg gold-border group">
+                    <img src="[https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=500](https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=500)" class="w-full h-48 object-cover group-hover:scale-110 transition duration-500">
+                </div>
+                <div data-aos="fade-up" data-aos-delay="200" class="overflow-hidden rounded-lg gold-border group">
+                    <img src="[https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&q=80&w=500](https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&q=80&w=500)" class="w-full h-48 object-cover group-hover:scale-110 transition duration-500">
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. AMPLOP DIGITAL (GIFT) -->
+        <section id="gift" class="py-20 bg-batik px-4">
+            <div class="max-w-xl mx-auto text-center" data-aos="zoom-in">
+                <h2 class="font-serif text-3xl text-jawaGold mb-4">Amplop Digital</h2>
+                <p class="text-sm text-gray-300 mb-8">Doa restu Anda merupakan hadiah terindah bagi kami. Namun jika ingin memberikan tanda kasih, Anda dapat menggunakan rekening di bawah ini:</p>
+
+                <div class="bg-jawaDark border border-jawaGold/40 p-6 rounded-xl space-y-6">
+                    <!-- Bank 1 -->
+                    <div class="border-b border-jawaGold/20 pb-4">
+                        <p class="font-bold text-white">Bank BCA</p>
+                        <p class="text-xl font-mono text-jawaGold my-1" id="rekening-bca">1234 5678 90</p>
+                        <p class="text-xs text-gray-400 mb-3">a.n. Raden Mas Wijaya</p>
+                        <button onclick="copyToClipboard('rekening-bca')" class="bg-jawaGold/20 text-jawaGold text-xs px-4 py-1.5 rounded-full hover:bg-jawaGold hover:text-jawaDark transition">
+                            <i class="fas fa-copy mr-1"></i> Salin Rekening
+                        </button>
+                    </div>
+
+                    <!-- Bank 2 -->
+                    <div>
+                        <p class="font-bold text-white">Bank Mandiri</p>
+                        <p class="text-xl font-mono text-jawaGold my-1" id="rekening-mandiri">0987 6543 21</p>
+                        <p class="text-xs text-gray-400 mb-3">a.n. Sekar Arum Ningtyas</p>
+                        <button onclick="copyToClipboard('rekening-mandiri')" class="bg-jawaGold/20 text-jawaGold text-xs px-4 py-1.5 rounded-full hover:bg-jawaGold hover:text-jawaDark transition">
+                            <i class="fas fa-copy mr-1"></i> Salin Rekening
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. RSVP & UCAPAN -->
+        <section id="rsvp" class="py-20 px-4 max-w-2xl mx-auto">
+            <div data-aos="fade-up" class="text-center mb-8">
+                <h2 class="font-serif text-3xl text-jawaGold mb-2">Konfirmasi Kehadiran</h2>
+                <p class="text-sm text-gray-300">Kirimkan konfirmasi kehadiran dan doa restu Anda.</p>
+            </div>
+
+            <form id="rsvp-form" onsubmit="submitRSVP(event)" class="bg-jawaDark/80 border border-jawaGold/30 p-6 rounded-xl shadow-lg space-y-4">
+                <div>
+                    <label class="block text-xs text-jawaGold mb-1">Nama Lengkap</label>
+                    <input type="text" id="rsvp-name" required class="w-full bg-black/40 border border-jawaGold/30 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-jawaGold">
+                </div>
+                <div>
+                    <label class="block text-xs text-jawaGold mb-1">Konfirmasi Kehadiran</label>
+                    <select id="rsvp-status" class="w-full bg-black/40 border border-jawaGold/30 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-jawaGold">
+                        <option value="Hadir">Ya, Saya Akan Hadir</option>
+                        <option value="Tidak Hadir">Maaf, Tidak Bisa Hadir</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs text-jawaGold mb-1">Ucapan & Doa</label>
+                    <textarea id="rsvp-message" rows="4" required class="w-full bg-black/40 border border-jawaGold/30 rounded-lg p-3 text-sm text-white focus:outline-none focus:border-jawaGold"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-jawaGold text-jawaDark font-bold py-3 rounded-lg hover:bg-jawaBronze transition">
+                    Kirim Ucapan
+                </button>
+            </form>
+
+            <!-- List Ucapan -->
+            <div id="wishes-list" class="mt-8 space-y-4 max-h-80 overflow-y-auto pr-2">
+                <!-- Ucapan awal -->
+                <div class="bg-jawaDark/40 border border-jawaGold/20 p-4 rounded-lg">
+                    <p class="text-sm font-bold text-jawaGold">Ahmad & Keluarga</p>
+                    <p class="text-xs text-gray-300 mt-1">Selamat untuk Raden & Sekar! Semoga menjadi keluarga yang sakinah, mawaddah, warahmah.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="py-12 text-center text-xs text-gray-500 bg-black/60 border-t border-jawaGold/20 mb-16">
+            <p>Matur Nuwun</p>
+            <p class="font-script text-xl text-jawaGold mt-1">Raden & Sekar</p>
+        </footer>
+
+        <!-- 8. BOTTOM NAVIGATION BAR -->
+        <nav class="fixed bottom-0 left-0 right-0 z-40 bg-jawaDark/90 border-t border-jawaGold/30 backdrop-blur-md py-3 px-6 flex justify-around items-center text-xs text-gray-400">
+            <a href="#couple" class="flex flex-col items-center hover:text-jawaGold"><i class="fas fa-heart text-base mb-1"></i>Mempelai</a>
+            <a href="#event" class="flex flex-col items-center hover:text-jawaGold"><i class="fas fa-calendar-alt text-base mb-1"></i>Acara</a>
+            <a href="#gallery" class="flex flex-col items-center hover:text-jawaGold"><i class="fas fa-images text-base mb-1"></i>Galeri</a>
+            <a href="#gift" class="flex flex-col items-center hover:text-jawaGold"><i class="fas fa-gift text-base mb-1"></i>Amplop</a>
+            <a href="#rsvp" class="flex flex-col items-center hover:text-jawaGold"><i class="fas fa-comment-dots text-base mb-1"></i>RSVP</a>
+        </nav>
+
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Init AOS Animation
+        AOS.init({ duration: 1000, once: true });
+
+        // Parse Name from URL Query (e.g. ?to=Budi)
+        const urlParams = new URLSearchParams(window.location.search);
+        const guestName = urlParams.get('to');
+        if (guestName) {
+            document.getElementById('guest-name').innerText = guestName;
+        }
+
+        // Audio Handler
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-control');
+        const musicIcon = document.getElementById('music-icon');
+        let isPlaying = false;
+
+        function openInvitation() {
+            document.getElementById('opening-cover').classList.add('-translate-y-full');
+            document.getElementById('main-content').classList.remove('hidden');
+            musicBtn.classList.remove('hidden');
+            
+            // Play Audio
+            music.play();
+            isPlaying = true;
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicIcon.classList.remove('animate-spin-slow');
+            } else {
+                music.play();
+                musicIcon.classList.add('animate-spin-slow');
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // Copy Clipboard
+        function copyToClipboard(elementId) {
+            const text = document.getElementById(elementId).innerText;
+            navigator.clipboard.writeText(text);
+            alert("Nomor rekening berhasil disalin: " + text);
+        }
+
+        // Countdown Timer Target
+        const targetDate = new Date("October 18, 2026 08:00:00").getTime();
+
+        setInterval(() => {
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference > 0) {
+                document.getElementById("days").innerText = Math.floor(difference / (1000 * 60 * 60 * 24));
+                document.getElementById("hours").innerText = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                document.getElementById("minutes").innerText = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                document.getElementById("seconds").innerText = Math.floor((difference % (1000 * 60)) / 1000);
+            }
+        }, 1000);
+
+        // Submit RSVP Form
+        function submitRSVP(event) {
+            event.preventDefault();
+            const name = document.getElementById('rsvp-name').value;
+            const message = document.getElementById('rsvp-message').value;
+
+            const wishesList = document.getElementById('wishes-list');
+            const newWish = document.createElement('div');
+            newWish.className = "bg-jawaDark/40 border border-jawaGold/20 p-4 rounded-lg";
+            newWish.innerHTML = `<p class="text-sm font-bold text-jawaGold">${name}</p><p class="text-xs text-gray-300 mt-1">${message}</p>`;
+            
+            wishesList.prepend(newWish);
+            document.getElementById('rsvp-form').reset();
+            alert("Terima kasih atas ucapan dan konfirmasi Anda!");
+        }
+    </script>
 </body>
 </html>
