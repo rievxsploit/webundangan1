@@ -46,9 +46,7 @@
         .bg-jawa-theme {
             background-color: #120A05;
             background-image: 
-                /* Pattern Batik Halus */
                 radial-gradient(#D4AF37 0.75px, transparent 0.75px),
-                /* Siluet Wayang Gunungan di Kiri dan Kanan */
                 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' opacity='0.04' fill='%23D4AF37'%3E%3Cpath d='M50 0 L100 100 L0 100 Z M50 15 L85 90 L15 90 Z M50 30 L70 80 L30 80 Z'/%3E%3C/svg%3E");
             background-size: 30px 30px, 180px 180px;
             background-position: 0 0, center center;
@@ -172,7 +170,6 @@
         <!-- 3. PASANGAN MEMPELAI -->
         <section id="couple" class="py-20 px-4 max-w-5xl mx-auto text-center">
             <div data-aos="fade-up" class="mb-12">
-                <!-- Icon Keris/Batik Jawa -->
                 <i class="fas fa-fan text-2xl text-jawaGold mb-2"></i>
                 <h2 class="font-serif text-3xl text-jawaGold mb-2">Sugeng Rawuh</h2>
                 <div class="jawa-divider"></div>
@@ -184,8 +181,8 @@
             <div class="grid md:grid-cols-2 gap-12 items-center">
                 <!-- Mempelai Pria -->
                 <div data-aos="fade-right" class="flex flex-col items-center">
-                    <div class="w-48 h-48 rounded-full overflow-hidden gold-border mb-4 relative p-1 bg-jawaMaroon/40">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400" alt="Mempelai Pria" class="w-full h-full object-cover rounded-full">
+                    <div class="w-48 h-48 rounded-full overflow-hidden gold-border mb-4 relative p-1 bg-jawaMaroon/40 flex items-center justify-center">
+                        <img src="https://picsum.photos/id/1005/400/400" alt="Mempelai Pria" class="w-full h-full object-cover rounded-full">
                     </div>
                     <h3 class="font-script text-4xl text-jawaGold">Raden Mas Wijaya, S.T.</h3>
                     <p class="text-xs text-gray-400 mt-2">Putra Pertama dari:</p>
@@ -195,8 +192,8 @@
 
                 <!-- Mempelai Wanita -->
                 <div data-aos="fade-left" class="flex flex-col items-center">
-                    <div class="w-48 h-48 rounded-full overflow-hidden gold-border mb-4 relative p-1 bg-jawaMaroon/40">
-                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400" alt="Mempelai Wanita" class="w-full h-full object-cover rounded-full">
+                    <div class="w-48 h-48 rounded-full overflow-hidden gold-border mb-4 relative p-1 bg-jawaMaroon/40 flex items-center justify-center">
+                        <img src="https://picsum.photos/id/338/400/400" alt="Mempelai Wanita" class="w-full h-full object-cover rounded-full">
                     </div>
                     <h3 class="font-script text-4xl text-jawaGold">Sekar Arum Ningtyas, S.Ked</h3>
                     <p class="text-xs text-gray-400 mt-2">Putri Kedua dari:</p>
@@ -246,14 +243,14 @@
             <div class="jawa-divider"></div>
             
             <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
-                <div data-aos="fade-up" class="overflow-hidden rounded-lg gold-border group">
-                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=500" class="w-full h-48 object-cover group-hover:scale-110 transition duration-500">
+                <div data-aos="fade-up" class="overflow-hidden rounded-lg gold-border group bg-jawaMaroon/30">
+                    <img src="https://picsum.photos/id/1025/500/500" class="w-full h-48 object-cover group-hover:scale-110 transition duration-500" alt="Galeri 1">
                 </div>
-                <div data-aos="fade-up" data-aos-delay="100" class="overflow-hidden rounded-lg gold-border group">
-                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&q=80&w=500" class="w-full h-48 object-cover group-hover:scale-110 transition duration-500">
+                <div data-aos="fade-up" data-aos-delay="100" class="overflow-hidden rounded-lg gold-border group bg-jawaMaroon/30">
+                    <img src="https://picsum.photos/id/1062/500/500" class="w-full h-48 object-cover group-hover:scale-110 transition duration-500" alt="Galeri 2">
                 </div>
-                <div data-aos="fade-up" data-aos-delay="200" class="overflow-hidden rounded-lg gold-border group">
-                    <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&q=80&w=500" class="w-full h-48 object-cover group-hover:scale-110 transition duration-500">
+                <div data-aos="fade-up" data-aos-delay="200" class="overflow-hidden rounded-lg gold-border group bg-jawaMaroon/30">
+                    <img src="https://picsum.photos/id/64/500/500" class="w-full h-48 object-cover group-hover:scale-110 transition duration-500" alt="Galeri 3">
                 </div>
             </div>
         </section>
@@ -350,7 +347,7 @@
         document.addEventListener('DOMContentLoaded', function() {
             AOS.init({ duration: 1000, once: true });
 
-            // Ambil Nama Tamu dari URL (misal: index.html?to=Budi+Sudarsono)
+            // Ambil Nama Tamu dari URL
             const urlParams = new URLSearchParams(window.location.search);
             const guestName = urlParams.get('to');
             if (guestName) {
@@ -376,7 +373,7 @@
             mainContent.classList.remove('hidden');
             setTimeout(() => {
                 mainContent.classList.remove('opacity-0');
-                cover.style.display = 'none'; // Sembunyikan total
+                cover.style.display = 'none';
                 AOS.refresh();
             }, 500);
 
