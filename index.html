@@ -27,8 +27,8 @@
                     colors: {
                         jawaGold: '#D4AF37',
                         jawaBronze: '#AA7C11',
-                        jawaDark: '#1A0F07',
-                        jawaMaroon: '#4A0E17',
+                        jawaDark: '#120A05',
+                        jawaMaroon: '#3A090F',
                         jawaCream: '#FDFBF7'
                     },
                     fontFamily: {
@@ -42,18 +42,40 @@
     </script>
 
     <style>
-        /* Pattern Batik Background */
-        .bg-batik {
-            background-color: #1A0F07;
-            background-image: radial-gradient(#D4AF37 0.75px, transparent 0.75px), radial-gradient(#D4AF37 0.75px, #1A0F07 0.75px);
-            background-size: 30px 30px;
-            background-position: 0 0, 15px 15px;
+        /* Pattern Background Batik Jawa & Siluet Gunungan Wayang */
+        .bg-jawa-theme {
+            background-color: #120A05;
+            background-image: 
+                /* Pattern Batik Halus */
+                radial-gradient(#D4AF37 0.75px, transparent 0.75px),
+                /* Siluet Wayang Gunungan di Kiri dan Kanan */
+                url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' opacity='0.04' fill='%23D4AF37'%3E%3Cpath d='M50 0 L100 100 L0 100 Z M50 15 L85 90 L15 90 Z M50 30 L70 80 L30 80 Z'/%3E%3C/svg%3E");
+            background-size: 30px 30px, 180px 180px;
+            background-position: 0 0, center center;
         }
 
-        /* Border Mas/Emas Jawa */
+        /* Border & Bingkai Emas Khas Jawa */
         .gold-border {
             border: 2px solid #D4AF37;
-            box-shadow: 0 0 15px rgba(212, 175, 55, 0.2);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Header Accent / Divider Garis Jawa */
+        .jawa-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        .jawa-divider::before, .jawa-divider::after {
+            content: '';
+            height: 1px;
+            width: 50px;
+            background: linear-gradient(to right, transparent, #D4AF37);
+        }
+        .jawa-divider::after {
+            background: linear-gradient(to left, transparent, #D4AF37);
         }
 
         /* Animasi Putar Musik */
@@ -66,9 +88,9 @@
         }
     </style>
 </head>
-<body class="font-sans bg-jawaDark text-jawaCream overflow-x-hidden select-none">
+<body class="font-sans bg-jawaDark text-jawaCream overflow-x-hidden select-none bg-jawa-theme">
 
-    <!-- Audio Background (Gamelan / Music) -->
+    <!-- Audio Background (Gamelan / Music Jawa) -->
     <audio id="bg-music" loop>
         <source src="https://cdn.pixabay.com/download/audio/2022/05/27/audio_1808fbf07a.mp3" type="audio/mpeg">
     </audio>
@@ -79,18 +101,31 @@
     </button>
 
     <!-- 1. COVER / OPENING MODAL -->
-    <div id="opening-cover" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-jawaDark bg-batik text-center px-4 transition-all duration-1000 ease-in-out">
-        <div class="border-2 border-jawaGold/50 p-8 rounded-2xl max-w-md w-full bg-jawaDark/95 backdrop-blur-md shadow-2xl relative" data-aos="zoom-in">
-            <div class="text-jawaGold font-serif text-sm tracking-widest uppercase mb-2">Pernikahan Adat Jawa</div>
-            <h1 class="font-script text-5xl text-jawaGold mb-4">Raden & Sekar</h1>
+    <div id="opening-cover" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-jawaDark bg-jawa-theme text-center px-4 transition-all duration-1000 ease-in-out">
+        <div class="border-2 border-jawaGold/60 p-8 rounded-2xl max-w-md w-full bg-jawaDark/95 backdrop-blur-md shadow-2xl relative" data-aos="zoom-in">
+            
+            <!-- Icon Gunungan Wayang (SVG Vektor) -->
+            <div class="flex justify-center mb-4">
+                <svg class="w-16 h-16 text-jawaGold drop-shadow-[0_0_8px_rgba(212,175,55,0.5)]" viewBox="0 0 100 100" fill="currentColor">
+                    <path d="M50 5 L90 90 L10 90 Z M50 18 L78 82 L22 82 Z M50 32 L66 73 L34 73 Z M48 50 L52 50 L52 82 L48 82 Z"/>
+                </svg>
+            </div>
+
+            <div class="text-jawaGold font-serif text-xs tracking-widest uppercase mb-1">Pawiwahan Ageng</div>
+            <h1 class="font-script text-5xl text-jawaGold mb-2">Raden & Sekar</h1>
+            
+            <div class="jawa-divider">
+                <i class="fas fa-crown text-jawaGold text-xs"></i>
+            </div>
+
             <p class="text-xs text-gray-300 mb-6 italic">"Mawas diri, hamemayu hayuning bawana."</p>
             
-            <div class="my-6 py-4 border-y border-jawaGold/30">
+            <div class="my-6 py-4 border-y border-jawaGold/30 bg-jawaMaroon/30 rounded-lg">
                 <p class="text-xs text-gray-400 mb-1">Kepada Yth. Bapak/Ibu/Saudara/i:</p>
                 <h3 class="text-xl font-bold text-white tracking-wide" id="guest-name">Tamu Undangan</h3>
             </div>
 
-            <button type="button" onclick="openInvitation()" class="bg-gradient-to-r from-jawaGold to-jawaBronze text-jawaDark font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-jawaGold/50 hover:scale-105 transition duration-300 flex items-center justify-center gap-2 mx-auto cursor-pointer">
+            <button type="button" onclick="openInvitation()" class="bg-gradient-to-r from-jawaGold via-amber-500 to-jawaBronze text-jawaDark font-bold py-3 px-8 rounded-full shadow-lg hover:shadow-jawaGold/50 hover:scale-105 transition duration-300 flex items-center justify-center gap-2 mx-auto cursor-pointer">
                 <i class="fas fa-envelope-open"></i> Buka Undangan
             </button>
         </div>
@@ -100,28 +135,34 @@
     <div id="main-content" class="hidden opacity-0 transition-opacity duration-1000">
 
         <!-- 2. HERO SECTION -->
-        <section class="min-h-screen flex flex-col items-center justify-center text-center px-4 relative bg-batik py-20">
-            <div data-aos="fade-down" class="text-jawaGold text-xl mb-2 font-serif">Walimatul 'Ursy</div>
-            <h1 data-aos="zoom-in" class="font-script text-6xl md:text-8xl text-jawaGold my-4">Raden & Sekar</h1>
+        <section class="min-h-screen flex flex-col items-center justify-center text-center px-4 relative py-20">
+            <!-- Icon Gunungan Atas -->
+            <svg data-aos="fade-down" class="w-20 h-20 text-jawaGold/80 mb-2" viewBox="0 0 100 100" fill="currentColor">
+                <path d="M50 5 L90 90 L10 90 Z M50 18 L78 82 L22 82 Z M50 32 L66 73 L34 73 Z"/>
+            </svg>
+
+            <div data-aos="fade-down" class="text-jawaGold text-lg mb-1 font-serif tracking-widest">WALIMATUL 'URSY</div>
+            <h1 data-aos="zoom-in" class="font-script text-6xl md:text-8xl text-jawaGold my-2 drop-shadow-[0_2px_10px_rgba(212,175,55,0.3)]">Raden & Sekar</h1>
+            
             <p data-aos="fade-up" class="text-sm md:text-base text-gray-300 max-w-lg mb-8">
                 Minggu, 18 Oktober 2026 • Jogja Expo Center, Yogyakarta
             </p>
 
             <!-- Countdown Timer -->
             <div data-aos="fade-up" data-aos-delay="200" class="grid grid-cols-4 gap-3 md:gap-6 max-w-md w-full my-6">
-                <div class="bg-jawaMaroon/40 border border-jawaGold/40 p-3 rounded-lg backdrop-blur-sm">
+                <div class="bg-jawaMaroon/50 border border-jawaGold/40 p-3 rounded-lg backdrop-blur-sm shadow-lg">
                     <span id="days" class="block text-2xl md:text-3xl font-bold text-jawaGold">00</span>
                     <span class="text-[10px] md:text-xs text-gray-300 uppercase">Hari</span>
                 </div>
-                <div class="bg-jawaMaroon/40 border border-jawaGold/40 p-3 rounded-lg backdrop-blur-sm">
+                <div class="bg-jawaMaroon/50 border border-jawaGold/40 p-3 rounded-lg backdrop-blur-sm shadow-lg">
                     <span id="hours" class="block text-2xl md:text-3xl font-bold text-jawaGold">00</span>
                     <span class="text-[10px] md:text-xs text-gray-300 uppercase">Jam</span>
                 </div>
-                <div class="bg-jawaMaroon/40 border border-jawaGold/40 p-3 rounded-lg backdrop-blur-sm">
+                <div class="bg-jawaMaroon/50 border border-jawaGold/40 p-3 rounded-lg backdrop-blur-sm shadow-lg">
                     <span id="minutes" class="block text-2xl md:text-3xl font-bold text-jawaGold">00</span>
                     <span class="text-[10px] md:text-xs text-gray-300 uppercase">Menit</span>
                 </div>
-                <div class="bg-jawaMaroon/40 border border-jawaGold/40 p-3 rounded-lg backdrop-blur-sm">
+                <div class="bg-jawaMaroon/50 border border-jawaGold/40 p-3 rounded-lg backdrop-blur-sm shadow-lg">
                     <span id="seconds" class="block text-2xl md:text-3xl font-bold text-jawaGold">00</span>
                     <span class="text-[10px] md:text-xs text-gray-300 uppercase">Detik</span>
                 </div>
@@ -131,7 +172,10 @@
         <!-- 3. PASANGAN MEMPELAI -->
         <section id="couple" class="py-20 px-4 max-w-5xl mx-auto text-center">
             <div data-aos="fade-up" class="mb-12">
+                <!-- Icon Keris/Batik Jawa -->
+                <i class="fas fa-fan text-2xl text-jawaGold mb-2"></i>
                 <h2 class="font-serif text-3xl text-jawaGold mb-2">Sugeng Rawuh</h2>
+                <div class="jawa-divider"></div>
                 <p class="text-sm text-gray-300 max-w-2xl mx-auto italic">
                     "Maha Suci Allah yang telah menciptakan makhluk-Nya berpasang-pasangan. Ya Allah, perkenankanlah kami menyatukan dua hati dalam ikatan pernikahan suci."
                 </p>
@@ -140,8 +184,8 @@
             <div class="grid md:grid-cols-2 gap-12 items-center">
                 <!-- Mempelai Pria -->
                 <div data-aos="fade-right" class="flex flex-col items-center">
-                    <div class="w-48 h-48 rounded-full overflow-hidden gold-border mb-4">
-                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400" alt="Mempelai Pria" class="w-full h-full object-cover">
+                    <div class="w-48 h-48 rounded-full overflow-hidden gold-border mb-4 relative p-1 bg-jawaMaroon/40">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&q=80&w=400" alt="Mempelai Pria" class="w-full h-full object-cover rounded-full">
                     </div>
                     <h3 class="font-script text-4xl text-jawaGold">Raden Mas Wijaya, S.T.</h3>
                     <p class="text-xs text-gray-400 mt-2">Putra Pertama dari:</p>
@@ -151,8 +195,8 @@
 
                 <!-- Mempelai Wanita -->
                 <div data-aos="fade-left" class="flex flex-col items-center">
-                    <div class="w-48 h-48 rounded-full overflow-hidden gold-border mb-4">
-                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400" alt="Mempelai Wanita" class="w-full h-full object-cover">
+                    <div class="w-48 h-48 rounded-full overflow-hidden gold-border mb-4 relative p-1 bg-jawaMaroon/40">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&q=80&w=400" alt="Mempelai Wanita" class="w-full h-full object-cover rounded-full">
                     </div>
                     <h3 class="font-script text-4xl text-jawaGold">Sekar Arum Ningtyas, S.Ked</h3>
                     <p class="text-xs text-gray-400 mt-2">Putri Kedua dari:</p>
@@ -163,13 +207,16 @@
         </section>
 
         <!-- 4. ACARA (AKAD & RESEPSI) -->
-        <section id="event" class="py-20 bg-batik px-4">
+        <section id="event" class="py-20 px-4">
             <div class="max-w-4xl mx-auto text-center">
-                <h2 data-aos="fade-up" class="font-serif text-3xl text-jawaGold mb-12">Rangkaian Acara</h2>
+                <div data-aos="fade-up" class="mb-12">
+                    <h2 class="font-serif text-3xl text-jawaGold mb-2">Rangkaian Acara</h2>
+                    <div class="jawa-divider"></div>
+                </div>
 
                 <div class="grid md:grid-cols-2 gap-8">
                     <!-- Akad Nikah -->
-                    <div data-aos="zoom-in-up" class="bg-jawaDark/80 border border-jawaGold/40 p-8 rounded-2xl backdrop-blur-md shadow-xl">
+                    <div data-aos="zoom-in-up" class="bg-jawaDark/80 border border-jawaGold/40 p-8 rounded-2xl backdrop-blur-md shadow-xl relative overflow-hidden">
                         <i class="fas fa-hands-praying text-4xl text-jawaGold mb-4"></i>
                         <h3 class="font-serif text-2xl text-jawaGold mb-2">Akad Nikah</h3>
                         <p class="text-gray-300 text-sm mb-4">Minggu, 18 Oktober 2026<br>Pukul 08.00 - 10.00 WIB</p>
@@ -180,7 +227,7 @@
                     </div>
 
                     <!-- Resepsi -->
-                    <div data-aos="zoom-in-up" data-aos-delay="200" class="bg-jawaDark/80 border border-jawaGold/40 p-8 rounded-2xl backdrop-blur-md shadow-xl">
+                    <div data-aos="zoom-in-up" data-aos-delay="200" class="bg-jawaDark/80 border border-jawaGold/40 p-8 rounded-2xl backdrop-blur-md shadow-xl relative overflow-hidden">
                         <i class="fas fa-glass-cheers text-4xl text-jawaGold mb-4"></i>
                         <h3 class="font-serif text-2xl text-jawaGold mb-2">Resepsi Pernikahan</h3>
                         <p class="text-gray-300 text-sm mb-4">Minggu, 18 Oktober 2026<br>Pukul 11.00 - 14.00 WIB</p>
@@ -195,9 +242,10 @@
 
         <!-- 5. GALERI FOTO -->
         <section id="gallery" class="py-20 px-4 max-w-5xl mx-auto text-center">
-            <h2 data-aos="fade-up" class="font-serif text-3xl text-jawaGold mb-8">Momen Bahagia</h2>
+            <h2 data-aos="fade-up" class="font-serif text-3xl text-jawaGold mb-2">Momen Bahagia</h2>
+            <div class="jawa-divider"></div>
             
-            <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mt-8">
                 <div data-aos="fade-up" class="overflow-hidden rounded-lg gold-border group">
                     <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&q=80&w=500" class="w-full h-48 object-cover group-hover:scale-110 transition duration-500">
                 </div>
@@ -211,9 +259,10 @@
         </section>
 
         <!-- 6. AMPLOP DIGITAL (GIFT) -->
-        <section id="gift" class="py-20 bg-batik px-4">
+        <section id="gift" class="py-20 px-4">
             <div class="max-w-xl mx-auto text-center" data-aos="zoom-in">
-                <h2 class="font-serif text-3xl text-jawaGold mb-4">Amplop Digital</h2>
+                <h2 class="font-serif text-3xl text-jawaGold mb-2">Amplop Digital</h2>
+                <div class="jawa-divider"></div>
                 <p class="text-sm text-gray-300 mb-8">Doa restu Anda merupakan hadiah terindah bagi kami. Namun jika ingin memberikan tanda kasih, Anda dapat menggunakan rekening di bawah ini:</p>
 
                 <div class="bg-jawaDark border border-jawaGold/40 p-6 rounded-xl space-y-6">
@@ -244,6 +293,7 @@
         <section id="rsvp" class="py-20 px-4 max-w-2xl mx-auto">
             <div data-aos="fade-up" class="text-center mb-8">
                 <h2 class="font-serif text-3xl text-jawaGold mb-2">Konfirmasi Kehadiran</h2>
+                <div class="jawa-divider"></div>
                 <p class="text-sm text-gray-300">Kirimkan konfirmasi kehadiran dan doa restu Anda.</p>
             </div>
 
@@ -326,14 +376,14 @@
             mainContent.classList.remove('hidden');
             setTimeout(() => {
                 mainContent.classList.remove('opacity-0');
-                cover.style.display = 'none'; // Sembunyikan total agar tidak mengganggu klik
-                AOS.refresh(); // Refresh animasi AOS
+                cover.style.display = 'none'; // Sembunyikan total
+                AOS.refresh();
             }, 500);
 
             // Tampilkan Tombol Musik
             musicBtn.classList.remove('hidden');
             
-            // Coba putar audio (dengan penanganan error otomatis)
+            // Coba putar audio
             music.play().then(() => {
                 isPlaying = true;
                 musicIcon.classList.add('animate-spin-slow');
